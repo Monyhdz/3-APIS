@@ -1,0 +1,119 @@
+/* 🌤 Fondo general claro */
+ion-content {
+    --background: #f4f1ea;
+    /* pergamino claro */
+    color: #2b2b2b;
+    font-family: "Georgia", serif;
+}
+
+/* 🏰 Header */
+ion-toolbar {
+    --background: #ffffff;
+    --color: #7a5c1e;
+    /* dorado oscuro */
+    border-bottom: 2px solid #d6c08d;
+}
+
+ion-title {
+    font-weight: 700;
+}
+
+/* 📦 Bloques */
+.location-block,
+.weather-block {
+    background: #ffffff;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #ddd2b6;
+}
+
+/* 📌 Títulos */
+h2 {
+    color: #7a5c1e;
+    margin-bottom: 6px;
+}
+
+/* 🔍 Búsqueda */
+ion-item {
+    --background: #ffffff;
+    --color: #2b2b2b;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+}
+
+ion-input {
+    --placeholder-color: #7a7a7a;
+}
+
+/* 🔘 Botón */
+ion-button {
+    --background: #7a5c1e;
+    --color: #ffffff;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* 🔮 Sugerencias */
+.suggestions {
+    background: #faf8f3;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border: 1px solid #e0d6b8;
+}
+
+.suggestions ul {
+    list-style: none;
+    padding: 0;
+}
+
+.suggestions li {
+    padding: 6px;
+    cursor: pointer;
+    color: #2b2b2b;
+}
+
+.suggestions li:hover {
+    color: #7a5c1e;
+}
+
+/* 🧙‍♂️ Tarjeta personaje */
+.character-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    border: 2px solid #d6c08d;
+    color: #2b2b2b;
+}
+
+.character-card img {
+    width: 130px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+/* 🏠 Casas (claras y visibles) */
+.character-card.gryffindor {
+    border-color: #9b1c1c;
+}
+
+.character-card.slytherin {
+    border-color: #1b7a3a;
+}
+
+.character-card.ravenclaw {
+    border-color: #2f3e7a;
+}
+
+.character-card.hufflepuff {
+    border-color: #c9a227;
+}
+
+/* ❗ Textos alternativos */
+.fallback {
+    color: #555;
+    font-style: italic;
+}

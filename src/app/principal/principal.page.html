@@ -1,0 +1,75 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Harry Popotter</ion-title>
+
+    <!-- Botón en la parte superior derecha -->
+    <ion-buttons slot="end">
+      <ion-button href="http://localhost:8101/home" target="_blank">
+        Noticias
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- 📍 Ubicación -->
+  @if (locationName) {
+    <div class="location-block">
+      <h2>Ubicación</h2>
+      <p>{{ locationName }}</p>
+    </div>
+  } @else {
+    <div class="location-block">
+      <h2>Ubicación</h2>
+      <p class="fallback">Ubicación aproximada no disponible</p>
+    </div>
+  }
+
+  <!-- 🌤 Clima -->
+  @if (weather) {
+    <div class="weather-block">
+      <h2>Clima</h2>
+      <p>Temperatura actual: {{ weather.temp }} °C</p>
+      <p>Hora del dato: {{ weather.time }}</p>
+    </div>
+  } @else {
+    <div class="weather-block">
+      <h2>Clima</h2>
+      <p class="fallback">No se pudo obtener el clima</p>
+    </div>
+  }
+
+  <!-- 🧙‍♂️ Buscar personaje -->
+  <h2>Buscar personaje de Harry Potter</h2>
+  <ion-item>
+    <ion-input [(ngModel)]="searchTerm" placeholder="Escribe un nombre"></ion-input>
+    <ion-button (click)="searchCharacter()">Buscar</ion-button>
+  </ion-item>
+
+  <!-- 🔮 Sugerencias de personajes -->
+  <div class="suggestions">
+    <p>Algunas sugerencias:</p>
+    <ul>
+      <li (click)="searchTerm='Harry Potter'; searchCharacter()">Harry Potter</li>
+      <li (click)="searchTerm='Hermione Granger'; searchCharacter()">Hermione Granger</li>
+      <li (click)="searchTerm='Ron Weasley'; searchCharacter()">Ron Weasley</li>
+      <li (click)="searchTerm='Albus Dumbledore'; searchCharacter()">Albus Dumbledore</li>
+      <li (click)="searchTerm='Severus Snape'; searchCharacter()">Severus Snape</li>
+      <li (click)="searchTerm='Draco Malfoy'; searchCharacter()">Draco Malfoy</li>
+    </ul>
+  </div>
+
+  <!-- 🧙‍♂️ Resultado del personaje -->
+  @if (character) {
+    <div class="character-card {{ character.house?.toLowerCase() }}">
+      <h3>{{ character.name }}</h3>
+      <p>Casa: {{ character.house }}</p>
+      <p>Actor: {{ character.actor }}</p>
+      <img [src]="character.image" alt="{{ character.name }}" />
+    </div>
+  } @else {
+    <p class="fallback">No se encontró ningún personaje con ese nombre</p>
+  }
+
+</ion-content>
